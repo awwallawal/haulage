@@ -1,0 +1,137 @@
+Product Requirements Document (PRD)
+Project: Haulage Fee Collection System (HFCS)
+Version: 1.0
+Date: [Insert Date]
+Prepared By: [Your Name/Company]
+________________________________________
+1. Document Control
+•	Version History: Initial draft v1.0
+•	Approvals: Pending Client/Stakeholder sign-off
+•	Distribution List: Government Agency, Client, Development Team
+________________________________________
+2. Project Overview
+Background & Context
+Currently, haulage fee collection for manufacturers transporting finished goods within the State is handled manually. Drivers present receipts issued after payments at the Haulage Agent Office. Field Officers confirm via calls. This process is plagued by fraud, delays, and massive revenue leakages.
+Problem Statement
+•	Fraudulent or forged receipts in circulation
+•	Manual verification delays causing bottlenecks
+•	No centralized compliance history
+•	No forecasting or analytics for management
+•	Revenue leakages due to corruption and inefficiencies
+Proposed Solution
+A web + mobile PWA system enabling: - Digital payments and assisted manual payments (with approval workflow) - Vehicle/day-specific QR or Short Codes for verification - Roadside verification via QR/Plate scan (with offline sync) - Penalty issuance and override functions - Dashboards, analytics, and revenue forecasting - Immutable audit logs and security controls
+Vision
+To eliminate leakages, speed up verification, improve compliance, provide operational transparency, and enable data-driven revenue planning.
+________________________________________
+3. Objectives & Scope
+Primary Objectives
+•	Achieve ≥95% revenue capture accuracy
+•	Ensure compliance rate ≥90%
+•	Provide real-time roadside verification (≤3s online, ≤6s offline)
+•	Deliver forecasting accuracy with ≤10% variance
+In-Scope Features
+•	Authentication & Role Management
+•	Manufacturer Registration & Fleet/Driver Management
+•	Payment gateway integration & QR issuance
+•	Manual payment entry with approval
+•	Roadside verification (online/offline)
+•	Penalty management with override
+•	Dashboards & analytics (role-specific)
+•	Revenue forecasting
+•	Audit logs & fraud prevention
+Out-of-Scope
+•	Integration with external government tax systems (future phase)
+•	Full-scale mobile app store deployment (initially PWA only)
+________________________________________
+4. Stakeholders & User Roles
+Stakeholders
+•	Government Ministry/Agency: Provides oversight
+•	Haulage Agent Client: Operates the platform
+User Roles
+•	Super Admin: Full control, approves manual payments, overrides penalties
+•	Admin: Records manual payments (requires Super Admin approval), monitors system
+•	Operations Manager: Manages field officers, allocates resources, tracks KPIs, escalates disputes
+•	Field Officer: Conducts roadside verification, issues penalties
+•	Manufacturer: Registers vehicles, manages fleet and drivers, makes payments
+•	Driver (Actor, not primary user): Operates vehicles, presents QR/Short Code. In some cases, Manufacturer doubles as driver (especially small enterprises). Optional driver accounts may be created.
+________________________________________
+5. Functional Requirements (Per Module)
+Authentication & Role Management
+•	Secure login per role
+•	Invite-based or admin-created accounts
+•	Permission matrix
+Manufacturer & Vehicle Management
+•	Register company profile
+•	Add/edit vehicles
+•	Associate drivers under fleet
+•	Generate daily haulage permits linked to vehicles
+Payment Processing & QR/Short Code Issuance
+•	Online payments via gateway
+•	Bulk payment options
+•	QR/Short Code issued per vehicle per day
+Manual Payment Entry + Approval
+•	Admin records payment
+•	Requires Super Admin approval to activate permit
+Roadside Verification
+•	QR code scanning
+•	License plate scan (OCR)
+•	Works offline, syncs when online
+Penalty Management
+•	Penalty issuance when no valid permit
+•	Auto-detection of repeat offences
+•	Penalty override by Super Admin
+Dashboards & Analytics
+•	Role-specific dashboards
+•	Revenue capture, compliance, vehicle movement logs
+•	Field officer performance
+Revenue Forecasting
+•	Predictive analytics on revenue streams
+•	Scenario modelling for discounts/incentives
+Audit Logs & Security Controls
+•	Immutable logs of all user actions
+•	Fraud detection alerts
+•	Enforced encryption and access control
+________________________________________
+6. Non-Functional Requirements
+•	Performance: Verification ≤3s online, ≤6s offline
+•	Availability: 99.5% uptime
+•	Security: Role-based access, encrypted data at rest and in transit
+•	Scalability: Handle 10x growth in users and transactions
+•	Usability: Simple UI for low-digital-literacy users
+•	Compliance: Must align with local data protection laws
+________________________________________
+7. User Stories & Acceptance Criteria
+Manufacturer
+•	Story: As a Manufacturer, I want to register my vehicles and drivers so that each can receive valid permits.
+•	Acceptance: Registered vehicles appear in dashboard, permits generated only after payment approval.
+Field Officer
+•	Story: As a Field Officer, I want to scan a QR code so that I can instantly verify vehicle compliance.
+•	Acceptance: Scanning a valid QR shows payment status instantly.
+Admin
+•	Story: As an Admin, I want to record manual payments, but they should not be valid until Super Admin approval.
+•	Acceptance: Manual entries show as “Pending Approval” until approved.
+Operations Manager
+•	Story: As an Operations Manager, I want to assign officers and monitor KPIs so that compliance checks are efficient.
+•	Acceptance: Dashboard shows officer allocation, activity logs, and KPI metrics.
+Super Admin
+•	Story: As a Super Admin, I want to override penalties where disputes prove driver compliance.
+•	Acceptance: Penalty is marked “Overridden” with reason logged in audit trail.
+________________________________________
+8. Constraints & Assumptions
+Constraints - Limited internet connectivity in some areas - Budget restrictions for advanced integrations
+Assumptions - Stakeholder cooperation - Availability of basic vehicle/hauler data from Client
+________________________________________
+9. Dependencies
+•	Payment gateway reliability
+•	Government approvals
+•	Hosting & infrastructure setup
+________________________________________
+10. Milestones & Deliverables
+•	PRD Sign-off
+•	UI/UX Wireframes
+•	Development Milestones (per module)
+•	Testing/UAT completion
+•	Deployment
+•	Training & Handover
+________________________________________
+End of PRD Document

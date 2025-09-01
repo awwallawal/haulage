@@ -1,0 +1,266 @@
+Haulage Fee Collection System (HFCS)
+
+Product Requirements Document (PRD) v2.0 – Full Scope Delivery
+
+------------------------------------------------------------------------
+
+1. Document Control
+
+-   Version: 2.0
+-   Date: [Insert Date]
+-   Prepared By: [Your Name/Company]
+-   Distribution: Government Agency, Client, Development Team
+-   Version History:
+    -   v1.0 Initial draft
+    -   v1.1 Reconciled with MVP flows
+    -   v1.2 Refined for Best-Fit MVP vs Phase 2 balance; Verification
+        Access Matrix included; Developer Interaction note added
+    -   v2.0 Extended to Phase 4 for full FR + NFR delivery
+
+------------------------------------------------------------------------
+
+2. Project Overview
+
+The Haulage Fee Collection System (HFCS) replaces manual paper-based
+haulage fee processes with a secure web + PWA platform. It eliminates
+fraud, speeds up verification, and improves revenue transparency.
+
+------------------------------------------------------------------------
+
+3. Objectives & Scope
+
+Primary Objectives
+
+-   ≥95% revenue capture accuracy
+-   ≥90% compliance rate
+-   Real-time roadside verification ≤3s online, ≤6s offline
+-   Forecasting (Lite + Advanced) for policy decisions
+
+In-Scope Features (Final Delivery)
+
+-   Auth & Role Mgmt (SA bootstrap, invites, public registration)
+-   Manufacturer registration, fleet, driver mgmt
+-   Payments (online, bulk, manual w/ approval)
+-   Permits (QR, Short Code, Plate)
+-   Roadside verification (QR, Short Code, Manual Plate, OCR in Phase 4)
+-   Penalties & overrides
+-   Checkpoint assignment (Ops)
+-   Dashboards & KPIs (Admin/Ops/SA)
+-   Forecasting Lite (rolling averages) & Advanced Forecasting
+    (scenarios, seasonality)
+-   Export Centre + API keys + usage monitoring
+-   Threat Log + Backup/DR + System Health
+-   In-app chat (role-based) + enhancements (search, retention, pinned
+    threads)
+
+Deferred (Future)
+
+-   Integrations with external tax/revenue systems
+-   Native mobile apps (iOS/Android beyond PWA)
+
+------------------------------------------------------------------------
+
+4. Stakeholders & User Roles
+
+-   Super Admin: Root user (seeded), approvals, overrides, fee config,
+    threat log, backup/DR, API keys
+-   Admin: Records manual payments, handles disputes, exports
+-   Ops Manager: Assigns checkpoints, oversees FOs, officer KPIs, chats
+    with FOs/Admins
+-   Field Officer (FO): Roadside verification, penalties, chats with Ops
+-   Manufacturer: Registers fleet, pays fees, retrieves permits, chats
+    with Admin/Ops
+-   Driver: Presents QR/Short Code at checkpoints
+-   Developer (post-handover): Invited via scoped role
+    (Admin/Dev-Support), or via seeded account in dev/staging (never
+    production SA)
+
+------------------------------------------------------------------------
+
+5. Functional Requirements (FRs)
+
+5.1 Verification
+
+-   QR Scan – primary method for frontline officers
+-   Short Code Input – fallback when QR unavailable
+-   Manual Plate Lookup (Typing) – universal fallback across all roles
+-   OCR Plate Scan – implemented in Phase 4 (optional but delivered at
+    handover)
+
+5.1.1 Verification Access Matrix
+
+  -----------------------------------------------------------------------------------------
+  Role        QR Scan             Short Code Input    Manual Plate Lookup     OCR Plate
+                                                      (Typing)                Scan
+  ----------- ------------------- ------------------- ----------------------- -------------
+  Field       ✅ Primary roadside ✅ Alternative      ✅ Core fallback (when  ✅ Phase 4
+  Officer     method              roadside method     QR/short code           
+  (FO)                                                unavailable)            
+
+  Ops Manager ✅                  ✅                  ✅ Read-only lookup for ✅ Phase 4
+              Monitoring/checks   Monitoring/checks   monitoring/validating   
+                                                      disputes                
+
+  Admin       ✅ Dispute          ✅ Dispute          ✅ Manual               ✅ Phase 4
+              validation          validation          payments/disputes       
+
+  Super Admin ✅ Oversight        ✅ Oversight        ✅ Audit/monitoring     ✅ Phase 4
+              dashboard           dashboard           context                 
+  -----------------------------------------------------------------------------------------
+
+Notes:
+- Manual Plate Lookup is MVP and accessible to all roles.
+- OCR is delivered in Phase 4 across all roles.
+
+------------------------------------------------------------------------
+
+5.2 Other Functional Modules
+
+-   Auth & Role Mgmt: SA bootstrap, public reg for Manufacturers,
+    invite-only for FO/Ops/Admin, scoped Developer role post-handover
+-   Manufacturer Mgmt: Register vehicles, drivers, fleet
+-   Payments & Permits: Online + bulk; manual payments → pending SA
+    approval; QR + Short Code issuance
+-   Penalty Mgmt: FO issues penalties; SA overrides; repeat-offence
+    detection
+-   Checkpoint Assignment: Ops Manager assigns; roster stored; FO
+    verifications tagged
+-   Chat System: Role-based threads (Manufacturer↔Admin/Ops; FO↔Ops; Ops
+    hub; SA read-only); Phase 4 enhancements (search, pins, retention
+    policies)
+-   Dashboards & Analytics: Compliance %, revenue, KPIs; CSV export
+-   Forecasting Lite + Advanced: Rolling averages, scenario modeling,
+    seasonal forecasting
+-   Audit & Security Ops: Threat Log, Backup/DR, API Keys & Export Usage
+    Logs, System Health
+
+------------------------------------------------------------------------
+
+6. Non-Functional Requirements (NFRs)
+
+-   Performance: Roadside verify ≤3s online / ≤6s offline; dashboards
+    ≤300ms p95
+-   Availability: Uptime ≥99.5%; RPO ≤24h, RTO ≤4h
+-   Security: RBAC, 2FA for SA/Admin/Ops, audit logs, API key rotation,
+    quotas, Threat Log
+-   Usability: Low literacy labels, offline-first FO app, PWA install
+    prompt
+-   Scalability: 10× baseline load supported
+-   Observability: Logs, metrics, alerts for each FR/NFR
+
+------------------------------------------------------------------------
+
+7. User Stories & Acceptance Criteria
+
+(Extended to include OCR scan, Advanced Forecasting, Chat enhancements)
+
+------------------------------------------------------------------------
+
+8. Constraints & Assumptions
+
+-   OCR accuracy dependent on license plate types; manual plate lookup
+    always available
+-   Forecasting Advanced requires historical datasets (≥12 months ideal)
+
+------------------------------------------------------------------------
+
+9. Dependencies
+
+-   Payment gateway uptime
+-   OCR provider dependency (Phase 4)
+-   Hosting/infra readiness
+
+------------------------------------------------------------------------
+
+10. Roadmap & Milestones
+
+-   Phase 1 (Weeks 1–2): Auth, dashboards (stubs), Manufacturer
+    payments/permits, FO QR/Short Code verification
+-   Phase 2 (Weeks 3–4): FO manual plate lookup, penalties, offline
+    sync, Admin manual payments (pending SA), Ops checkpoint assignment,
+    Chat MVP, verification lookup across roles
+-   Phase 3A (Weeks 5–6): Admin Export Centre, Dashboards, Forecasting
+    Lite
+-   Phase 3B (Weeks 7–8): SA Ops tools (API Keys, Threat Log, Backup/DR,
+    System Health), NFR hardening
+-   Phase 4 (Weeks 9–10): OCR Plate Scan, Advanced Forecasting, Chat
+    Enhancements
+
+Deliverables: PRD v2.0 sign-off, UX Spec, Arch Spec, Epics & Stories,
+Testing/UAT, Production Deployment
+
+------------------------------------------------------------------------
+
+Auth & Role Management (Updated)
+This section consolidates all **user roles + attributes**.
+
+### 5.1 Field Officer (FO)
+- Employee ID
+- Assigned Zone/Region
+- Verification Device ID
+- Last Login / Active Status
+- Escalation Count
+- Supervisor (Ops Manager) ID
+- Geo-coordinates (logged at verifications)
+
+### 5.2 Administrative Officer (Admin)
+- Employee ID
+- Department / Unit
+- Permission Level
+- Case Handling Count
+- Approval Authority Level
+- Linked Ops Manager
+- Audit Trail Access Flag
+
+### 5.3 Operations Manager
+- Employee ID
+- Supervisory Region(s)
+- Staff Supervised Count
+- Escalation Handling Rate
+- Authority Level
+- Compliance Flag Access
+- Notification Preferences
+
+### 5.4 Super Admin
+- Super Admin ID (immutable)
+- Role Scope (all modules)
+- Invitation History
+- System Actions Log
+- Emergency Contact Email/Phone
+- Two-Factor Auth Flag
+- Delegated Access Settings
+
+### 5.5 Government Official
+- Official ID
+- Ministry/Agency Affiliation
+- Role Type (Auditor, Commissioner, Revenue Director, Observer)
+- Read-Only / Limited Access Flag
+- Report Download History
+- Access Level (system-wide vs. regional)
+- Compliance Clearance Expiry
+
+### 5.6 Manufacturer (Public User)
+- Manufacturer ID
+- Company/Business Name
+- Business Registration Number (RC/BN)
+- Tax Identification Number (TIN)
+- Contact Person Name
+- Contact Email
+- Contact Phone
+- Address
+- Fleet Size
+- Vehicle Records (linked)
+- Payment History (linked)
+- Dispute History (linked)
+- Registration Date
+- Status Flag (Active, Suspended, Blacklisted)
+
+
+
+
+
+
+
+Conclusion: PRD v2.0 delivers all FRs + NFRs across four phases,
+ensuring the Client receives a full, production-ready haulage fee
+collection system with no deferred core features.
