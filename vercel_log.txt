@@ -1,40 +1,38 @@
-[19:39:13.158] Running build in Washington, D.C., USA (East) – iad1
-[19:39:13.158] Build machine configuration: 2 cores, 8 GB
-[19:39:13.205] Cloning github.com/awwallawal/haulage (Branch: main, Commit: 63e43c9)
-[19:39:13.437] Previous build caches not available
-[19:39:13.580] Cloning completed: 375.000ms
-[19:39:13.969] Running "vercel build"
-[19:39:14.389] Vercel CLI 46.1.1
-[19:39:14.993] Running "install" command: `npm install`...
-[19:39:19.516] 
-[19:39:19.517] added 196 packages, and audited 198 packages in 4s
-[19:39:19.517] 
-[19:39:19.518] 48 packages are looking for funding
-[19:39:19.518]   run `npm fund` for details
-[19:39:19.520] 
-[19:39:19.520] found 0 vulnerabilities
-[19:39:19.679] Running "npm run build"
-[19:39:19.819] 
-[19:39:19.820] > web-app@0.0.0 build
-[19:39:19.821] > tsc && vite build
-[19:39:19.821] 
-[19:39:20.276] [31mfailed to load config from /vercel/path0/apps/web-app/vite.config.ts[39m
-[19:39:20.277] [31merror during build:
-[19:39:20.277] Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'vite-plugin-pwa' imported from /vercel/path0/node_modules/.vite-temp/vite.config.ts.timestamp-1756751960271-c0facedd60ccc.mjs
-[19:39:20.277]     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:255:9)
-[19:39:20.277]     at packageResolve (node:internal/modules/esm/resolve:767:81)
-[19:39:20.277]     at moduleResolve (node:internal/modules/esm/resolve:853:18)
-[19:39:20.277]     at defaultResolve (node:internal/modules/esm/resolve:983:11)
-[19:39:20.277]     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:783:12)
-[19:39:20.277]     at #cachedDefaultResolve (node:internal/modules/esm/loader:707:25)
-[19:39:20.277]     at ModuleLoader.resolve (node:internal/modules/esm/loader:690:38)
-[19:39:20.278]     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:307:38)
-[19:39:20.278]     at ModuleJob._link (node:internal/modules/esm/module_job:183:49)[39m
-[19:39:20.286] npm error Lifecycle script `build` failed with error:
-[19:39:20.286] npm error code 1
-[19:39:20.286] npm error path /vercel/path0/apps/web-app
-[19:39:20.286] npm error workspace web-app@0.0.0
-[19:39:20.286] npm error location /vercel/path0/apps/web-app
-[19:39:20.286] npm error command failed
-[19:39:20.289] npm error command sh -c tsc && vite build
-[19:39:20.296] Error: Command "npm run build" exited with 1
+[19:54:28.905] Running build in Washington, D.C., USA (East) – iad1
+[19:54:28.905] Build machine configuration: 2 cores, 8 GB
+[19:54:28.923] Cloning github.com/awwallawal/haulage (Branch: main, Commit: 7b7f21d)
+[19:54:29.151] Previous build caches not available
+[19:54:29.309] Cloning completed: 386.000ms
+[19:54:29.654] Running "vercel build"
+[19:54:30.163] Vercel CLI 46.1.1
+[19:54:31.055] Running "install" command: `npm install`...
+[19:54:35.123] npm error code ERESOLVE
+[19:54:35.124] npm error ERESOLVE unable to resolve dependency tree
+[19:54:35.124] npm error
+[19:54:35.124] npm error While resolving: web-app@0.0.0
+[19:54:35.124] npm error Found: vite@7.1.4
+[19:54:35.124] npm error node_modules/vite
+[19:54:35.124] npm error   dev vite@"^7.1.2" from web-app@0.0.0
+[19:54:35.125] npm error   apps/web-app
+[19:54:35.125] npm error     web-app@0.0.0
+[19:54:35.125] npm error     node_modules/web-app
+[19:54:35.125] npm error       workspace apps/web-app from the root project
+[19:54:35.126] npm error
+[19:54:35.126] npm error Could not resolve dependency:
+[19:54:35.126] npm error peer vite@"^3.1.0 || ^4.0.0 || ^5.0.0" from vite-plugin-pwa@0.19.8
+[19:54:35.126] npm error node_modules/vite-plugin-pwa
+[19:54:35.126] npm error   dev vite-plugin-pwa@"^0.19.0" from web-app@0.0.0
+[19:54:35.126] npm error   apps/web-app
+[19:54:35.126] npm error     web-app@0.0.0
+[19:54:35.126] npm error     node_modules/web-app
+[19:54:35.127] npm error       workspace apps/web-app from the root project
+[19:54:35.127] npm error
+[19:54:35.127] npm error Fix the upstream dependency conflict, or retry
+[19:54:35.127] npm error this command with --force or --legacy-peer-deps
+[19:54:35.127] npm error to accept an incorrect (and potentially broken) dependency resolution.
+[19:54:35.127] npm error
+[19:54:35.127] npm error
+[19:54:35.127] npm error For a full report see:
+[19:54:35.128] npm error /vercel/.npm/_logs/2025-09-01T18_54_31_313Z-eresolve-report.txt
+[19:54:35.128] npm error A complete log of this run can be found in: /vercel/.npm/_logs/2025-09-01T18_54_31_313Z-debug-0.log
+[19:54:35.168] Error: Command "npm install" exited with 1

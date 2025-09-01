@@ -1,4 +1,4 @@
-### Story 1.1: Project Setup & Core PWA
+.txt ### Story 1.1: Project Setup & Core PWA
 
 Status: Done
 
